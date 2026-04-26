@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Packages{% endblock %}
+
+{% block content %}
+<div class="page-header text-center text-white py-5">
+  <h1 class="display-5 fw-bold">Tour Packages</h1>
+  <p class="lead">All-inclusive packages designed to give you the best experience</p>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {% for p in packages %}
+      <div class="col-md-4">
+        <div class="card pkg-card h-100 border-0 shadow-sm rounded-4">
+          <div class="card-header bg-primary text-white rounded-top-4 border-0 py-3">
+            <h5 class="mb-0 fw-bold">{{ p.title }}</h5>
+            <small><i class="fa-solid fa-location-dot me-1"></i>{{ p.destination }}</small>
+          </div>
+          <div class="card-body">
+            <p class="mb-2"><i class="fa-regular fa-clock me-2 text-primary"></i><strong>{{ p.duration }}</strong></p>
+            <p class="fw-semibold mb-1">Package Includes:</p>
+            <ul class="list-unstyled small">
+              {% for item in p.includes %}
+              <li class="mb-1"><i class="fa-solid fa-circle-check text-success me-2"></i>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="card-footer bg-transparent border-top d-flex justify-content-between align-items-center py-3">
+            <span class="fw-bold text-primary fs-5">₹{{ "{:,}".format(p.price) }}<small class="text-muted fs-6">/person</small></span>
+            <a href="{{ url_for('booking') }}" class="btn btn-primary btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

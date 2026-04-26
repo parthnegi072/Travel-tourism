@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Book Now{% endblock %}
+
+{% block content %}
+<div class="page-header text-center text-white py-5">
+  <h1 class="display-5 fw-bold">Book Your Trip</h1>
+  <p class="lead">Fill in the details below and we'll confirm your booking</p>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card border-0 shadow rounded-4 p-4">
+          <form method="POST" action="{{ url_for('booking') }}">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+              <input type="text" name="name" class="form-control" placeholder="Your full name" required/>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control" placeholder="you@email.com" required/>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                <input type="tel" name="phone" class="form-control" placeholder="10-digit mobile number" required/>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Select Destination <span class="text-danger">*</span></label>
+              <select name="destination" class="form-select" required>
+                <option value="">-- Choose Destination --</option>
+                {% for d in destinations %}
+                <option value="{{ d.name }}">{{ d.name }}, {{ d.state }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Select Package (Optional)</label>
+              <select name="package" class="form-select">
+                <option value="">-- Choose a Package --</option>
+                {% for p in packages %}
+                <option value="{{ p.title }}">{{ p.title }} — ₹{{ "{:,}".format(p.price) }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">Travel Date <span class="text-danger">*</span></label>
+                <input type="date" name="travel_date" class="form-control" required/>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">Number of Guests</label>
+                <input type="number" name="guests" class="form-control" value="1" min="1" max="20"/>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-2">
+              <i class="fa-solid fa-paper-plane me-2"></i>Confirm Booking
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

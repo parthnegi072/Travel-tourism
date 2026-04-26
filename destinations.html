@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Destinations{% endblock %}
+
+{% block content %}
+<div class="page-header text-center text-white py-5">
+  <h1 class="display-5 fw-bold">Our Destinations</h1>
+  <p class="lead">Handpicked places across India for every kind of traveller</p>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {% for d in destinations %}
+      <div class="col-md-4">
+        <div class="card dest-card h-100 border-0 shadow-sm rounded-4">
+          <div class="dest-img-wrap rounded-top-4 overflow-hidden">
+            <img src="{{ url_for('static', filename='images/' + d.image) }}"
+                 onerror="this.src='https://picsum.photos/seed/{{ d.name }}/400/260'"
+                 class="card-img-top dest-img" alt="{{ d.name }}"/>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">{{ d.name }}</h5>
+            <p class="text-muted small mb-1"><i class="fa-solid fa-location-dot me-1"></i>{{ d.state }}</p>
+            <p class="card-text small">{{ d.description }}</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="badge bg-warning text-dark"><i class="fa-solid fa-star me-1"></i>{{ d.rating }}</span>
+              <span class="small text-muted"><i class="fa-regular fa-calendar me-1"></i>Best: {{ d.best_time }}</span>
+            </div>
+          </div>
+          <div class="card-footer bg-transparent border-0 pb-3">
+            <a href="{{ url_for('booking') }}" class="btn btn-primary w-100">Book This Trip</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

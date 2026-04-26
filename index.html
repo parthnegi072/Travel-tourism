@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero d-flex align-items-center justify-content-center text-center text-white">
+  <div>
+    <h1 class="display-4 fw-bold mb-3">Explore the Beauty of India</h1>
+    <p class="lead mb-4">Discover breathtaking destinations, curated packages, and unforgettable experiences.</p>
+    <a href="{{ url_for('dest_page') }}" class="btn btn-warning btn-lg me-2 fw-semibold">Explore Destinations</a>
+    <a href="{{ url_for('booking') }}" class="btn btn-outline-light btn-lg fw-semibold">Book Now</a>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="section-title mb-4">Why Choose WanderIndia?</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="feature-card p-4 rounded-4 h-100">
+          <i class="fa-solid fa-shield-halved fa-2x text-primary mb-3"></i>
+          <h5 class="fw-bold">100% Safe Travel</h5>
+          <p class="text-muted small">Verified hotels, trusted guides, and insured packages.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card p-4 rounded-4 h-100">
+          <i class="fa-solid fa-tag fa-2x text-success mb-3"></i>
+          <h5 class="fw-bold">Best Prices</h5>
+          <p class="text-muted small">Competitive pricing with no hidden charges.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card p-4 rounded-4 h-100">
+          <i class="fa-solid fa-headset fa-2x text-warning mb-3"></i>
+          <h5 class="fw-bold">24/7 Support</h5>
+          <p class="text-muted small">Our travel experts are always ready to assist you.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card p-4 rounded-4 h-100">
+          <i class="fa-solid fa-route fa-2x text-danger mb-3"></i>
+          <h5 class="fw-bold">Custom Packages</h5>
+          <p class="text-muted small">Tailor-made itineraries for every kind of traveller.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DESTINATIONS -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Featured Destinations</h2>
+    <div class="row g-4">
+      {% for d in destinations %}
+      <div class="col-md-4">
+        <div class="card dest-card h-100 border-0 shadow-sm rounded-4">
+          <div class="dest-img-wrap rounded-top-4 overflow-hidden">
+            <img src="{{ url_for('static', filename='images/' + d.image) }}"
+                 onerror="this.src='https://picsum.photos/seed/{{ d.name }}/400/250'"
+                 class="card-img-top dest-img" alt="{{ d.name }}"/>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">{{ d.name }}</h5>
+            <p class="text-muted small mb-1"><i class="fa-solid fa-location-dot me-1"></i>{{ d.state }}</p>
+            <p class="card-text small">{{ d.description[:90] }}...</p>
+            <span class="badge bg-warning text-dark"><i class="fa-solid fa-star me-1"></i>{{ d.rating }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{{ url_for('dest_page') }}" class="btn btn-outline-primary">View All Destinations</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PACKAGES -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Popular Packages</h2>
+    <div class="row g-4">
+      {% for p in packages %}
+      <div class="col-md-4">
+        <div class="card pkg-card h-100 border-0 shadow-sm rounded-4">
+          <div class="card-body">
+            <h5 class="fw-bold">{{ p.title }}</h5>
+            <p class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i>{{ p.destination }}</p>
+            <p class="small"><i class="fa-regular fa-clock me-1 text-primary"></i>{{ p.duration }}</p>
+            <ul class="list-unstyled small text-muted">
+              {% for item in p.includes %}
+              <li><i class="fa-solid fa-circle-check text-success me-1"></i>{{ item }}</li>
+              {% endfor %}
+            </ul>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="fw-bold text-primary fs-5">₹{{ "{:,}".format(p.price) }}</span>
+              <a href="{{ url_for('booking') }}" class="btn btn-sm btn-primary">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{{ url_for('packages_page') }}" class="btn btn-outline-primary">View All Packages</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
